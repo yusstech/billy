@@ -1,0 +1,63 @@
+/* Story SVGs use the same registration as the square scene art. */
+.story-frame {position:relative;width:100%;isolation:isolate;container-type:inline-size}
+#services article:nth-of-type(even) .story-frame {order:2}
+.story-layer {position:absolute;inset:0;pointer-events:none;width:100%;height:100%;overflow:hidden}
+.story-frame:not(.illustrated) .story-layer,.story-frame:not(.qualified) .story-voucher {display:none}
+.story-control[hidden] {display:none}
+#loans .story-layer {display:block}
+.story-control {
+  position:absolute;bottom:14px;left:14px;max-width:calc(100% - 28px);display:flex;align-items:center;
+  border-radius:25px;background:var(--paper);color:var(--forest);box-shadow:0 4px 16px #0f141033
+}
+#send .story-control,#power .story-control {left:auto;right:14px}
+.story-play {
+  display:flex;justify-content:center;align-items:center;gap:8px;border-radius:25px;padding:8px 16px 8px 12px;
+  min-width:48px;min-height:48px;flex:none;font-size:14px;font-weight:700
+}
+.story-play:focus-visible {outline:3px solid white;box-shadow:inset 0 0 0 3px var(--forest)}
+.story-play:hover {background:#d7eddb}
+.story-play svg {width:21px;height:21px}
+.story-result {font-size:13px;line-height:1.35;font-weight:700;padding:6px 15px 6px 0}
+.story-result:empty,.story-play .replay,.illustrated .story-play .start {display:none}
+.illustrated .story-play .replay {display:block}
+.illustrated .story-play {padding:0}
+.illustrated .story-play span {display:none}
+.story-low {
+  position:absolute;top:6%;right:5%;border-radius:22px;padding:6px 12px;
+  font-size:13px;font-weight:700;background:#ffdf9d;color:var(--ink)
+}
+.illustrated .story-low {display:none}
+@container (max-width:395px) {
+  #tv .story-control,#crypto .story-control {max-width:54%;left:10px;bottom:10px}
+  #crypto .story-control {max-width:64%}
+  .story-result {padding:6px 10px 6px 0;font-size:12px}
+  .story-play {font-size:13px;gap:6px;padding:8px 12px}
+}
+@media(max-width:760px) {
+  #services article:nth-of-type(even) .story-frame {order:0}
+  .story-frame {max-width:500px;margin-inline:auto}
+}
+@media(prefers-reduced-motion:no-preference) {
+  .story-path {stroke-dasharray:1;animation:story-travel .55s ease-out backwards}
+  .story-lift {animation:story-rise .35s .38s ease-out backwards}
+  .story-voucher,.story-result:not(:empty) {animation:story-rise .3s ease-out backwards}
+  .story-result:not(:empty) {animation-delay:.58s}
+  .story-arc {animation:story-rise .35s ease-out backwards}
+  .story-arc:nth-child(2) {animation-delay:.1s}
+  .story-arc:nth-child(3) {animation-delay:.2s}
+  .story-coin {animation:story-credit .56s ease-in-out backwards}
+  .story-light {animation:story-glow .32s .4s ease-out backwards}
+  .story-ball {animation:story-pass .42s .61s ease-out backwards}
+  #loans.enter .story-layer [data-layer="review-trail"] {animation:story-dots .5s ease-out backwards}
+  #loans.enter .story-review {animation:story-rise .3s .4s ease-out backwards}
+  @keyframes story-travel {from {stroke-dashoffset:1}}
+  @keyframes story-rise {from {opacity:0;translate:0 9px}}
+  @keyframes story-glow {from {opacity:0}}
+  @keyframes story-pass {from {translate:-68px -30px}}
+  @keyframes story-credit {
+    from {translate:-114px -193px}
+    55% {translate:-15px -141px}
+    to {translate:0 0}
+  }
+  @keyframes story-dots {from {clip-path:inset(0 0 100% 0)}to {clip-path:inset(0)}}
+}

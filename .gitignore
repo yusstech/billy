@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.DS_Store
+._*
+.env*
+test-results/
+
+# Local design sources and review material
+/art/
+/*.pdf
+/*.zip
+/HANDOFF.md
+/site/public/kit/
+/site/review.html
+/scripts/art.mjs
+/scripts/characters.mjs
+/scripts/layers.mjs

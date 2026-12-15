@@ -1,0 +1,130 @@
+/* The route lives in the space between service illustrations. */
+#services article {position:relative}
+.flight {
+  position:absolute;left:50%;top:calc(var(--space) * -.5);
+  width:min(48%, 510px);translate:-50% -50%;color:var(--green);pointer-events:none
+}
+.flight svg {width:100%;height:auto;overflow:visible}
+#services article:nth-of-type(odd) .flight svg {transform:scaleX(-1)}
+@media (max-width:760px) {
+  .flight {width:min(78%,300px)}
+}
+
+@media (prefers-reduced-motion:no-preference) {
+  /* The browser owns history, scroll restoration and every real navigation. */
+  :root {--ease-out:cubic-bezier(.2,.72,.2,1)}
+  /* Apply names during the first style calculation, before scripts run. */
+  .service-link[href^="/services/send-money/"] img,.lead#send .guide-art {view-transition-name:send}
+  .service-link[href^="/services/airtime-data/"] img,.lead#data .guide-art {view-transition-name:data}
+  .service-link[href^="/services/electricity/"] img,.lead#power .guide-art {view-transition-name:power}
+  .service-link[href^="/services/tv/"] img,.lead#tv .guide-art {view-transition-name:tv}
+  .service-link[href^="/services/crypto/"] img,.lead#crypto .guide-art {view-transition-name:crypto}
+  .service-link[href^="/wallet/"] img,.lead#wallet .guide-art {view-transition-name:wallet}
+  header .brand {view-transition-name:billy-logo}
+  ::view-transition-group(*) {animation-duration:.48s;animation-timing-function:var(--ease-out)}
+  ::view-transition-old(*):only-child {animation-duration:.14s}
+  ::view-transition-old(root) {animation:leave-page .2s ease-in both}
+  ::view-transition-new(root) {animation:enter-page .36s var(--ease-out) .06s both}
+  @keyframes leave-page {to {opacity:0}}
+  @keyframes enter-page {from {opacity:0;translate:0 12px}}
+
+  /* Opening lines arrive in reading order. Keep the image and CTA usable. */
+  #headline > em {display:inline-block}
+  #headline > span,#headline > em {
+    animation:line-in .57s var(--ease-out) backwards
+  }
+  #headline > span:nth-of-type(2) {animation-delay:65ms}
+  #headline > span:nth-of-type(3) {animation-delay:130ms}
+  #headline > em {animation-delay:195ms}
+  #headline em svg {transform-origin:left;animation:underline .48s .45s var(--ease-out) backwards}
+  .hero-copy > p,.hero-copy > .actions {animation:lift .48s .25s var(--ease-out) backwards}
+  .hero-copy > .actions {animation-delay:.31s}
+  .hero .line {transform-origin:94% 94%;rotate:calc(var(--travel,0) * 10deg);scale:calc(1 + var(--travel,0) * .12)}
+  .hero .line g g {animation:launch .62s var(--ease-out) backwards}
+  @keyframes launch {from {opacity:0;translate:80px 52px} 75% {translate:-7px -6px}}
+  @keyframes line-in {from {opacity:.2;translate:0 .35em;clip-path:inset(0 0 85%)} to {clip-path:inset(-25%)}}
+  @keyframes lift {from {opacity:0;translate:0 22px}}
+  @keyframes settle {from {opacity:.3;scale:.94}}
+  @keyframes swing {from {rotate:-14deg;scale:.76} 60% {rotate:6deg;scale:1.09}}
+  .rail.enter svg {animation:swing .5s var(--ease-out) backwards}
+  .rail a:nth-child(2) svg {animation-delay:65ms}
+  .rail a:nth-child(3) svg {animation-delay:130ms}
+  .rail a:nth-child(4) svg {animation-delay:195ms}
+  .rail a:nth-child(5) svg {animation-delay:260ms}
+  .rail a:nth-child(6) svg {animation-delay:325ms}
+
+  /* The action artwork stays registered. Move the entire frame, never its
+     individual labels, facial features or SVG layers. */
+  #services article .story-frame {translate:0 calc(var(--travel,0) * -27px)}
+  #services article .copy {translate:0 calc(var(--travel,0) * 16px)}
+  .wallet-art .balance,.review-art .slip {translate:0 calc(var(--travel,0) * -50px)}
+  .demo .demo-portrait {translate:0 calc(var(--travel,0) * -36px)}
+  .lead > :first-child {translate:0 calc(var(--travel,0) * 18px)}
+  .panorama {overflow:clip}
+  .panorama .art {scale:calc(1.04 + var(--travel,0) * .04)}
+  .panorama .art:first-child {transform-origin:right center}
+  .panorama .art:last-child {transform-origin:left center}
+  .enter > .copy > *,.demo.enter > :first-child > *,.steps li.enter,
+  .lead.enter > :first-child > *,.note.enter > :last-child,.headline > *,h2.enter,
+  #answers section.enter > h2,.reading h1,.finale.enter h2 {
+    animation:lift .5s var(--ease-out) backwards
+  }
+  .steps li.enter:nth-child(2),.enter > .copy > :nth-child(2),.lead.enter h1,.headline h1 {animation-delay:65ms}
+  .steps li.enter:nth-child(3),.enter > .copy > :nth-child(3),.lead.enter .intro,.headline .intro {animation-delay:115ms}
+  .enter > .copy > :nth-child(4),.lead.enter .actions {animation-delay:165ms}
+  .demo.enter .conversation,.service-link.enter .art {animation:settle .48s var(--ease-out) backwards}
+  .service-link.enter > div {animation:lift .44s var(--ease-out) backwards}
+  .service-link.enter:nth-child(even) > * {animation-delay:75ms}
+  .lead.enter .arch {animation:portrait-in .7s var(--ease-out) backwards}
+  @keyframes portrait-in {from {clip-path:inset(24% 0 0 round 50% 50% 8px 8px)} to {clip-path:inset(0 round 48% 48% 8px 8px)}}
+
+  .steps li.enter:before {animation:trace .62s var(--ease-out) backwards;animation-delay:inherit}
+  @keyframes trace {from {clip-path:inset(0 100% 0 0)} to {clip-path:inset(0)}}
+  .demo.enter .typing {animation:typing .46s ease-in-out 3 alternate}
+  .demo .confirmed .typing {animation:none}
+  @keyframes typing {from {stroke-opacity:.3} to {stroke-opacity:1}}
+  .demo.enter .task-icon > * {animation:ink-in .48s var(--ease-out)}
+  /* State changes and direct manipulation */
+  #options:not([hidden]),header.open #navigation {transform-origin:top;animation:open-menu .23s var(--ease-out)}
+  @keyframes open-menu {from {opacity:0;translate:0 -7px;scale:1 .96}}
+  #menu span {transition:transform .2s}
+  .button,.action,.story-play,[role=tab],.service-link,.rail a {transition:scale .16s var(--ease-out),transform .22s,color .2s,background-color .2s}
+  .button:active,.action:active,.story-play:active,[role=tab]:active,.rail a:active {scale:.95}
+  .service-link:active {scale:.98}
+  .button svg,.rail a svg,.service-link .art {transition:translate .28s var(--ease-out),scale .28s var(--ease-out),rotate .35s var(--ease-out)}
+  [role=tab][aria-selected=true] {animation:select-tab .32s var(--ease-out)}
+  @keyframes select-tab {from {scale:.93} 65% {scale:1.04}}
+  .index a,header nav > a {position:relative}
+  .index a[aria-current],.index a:hover {text-decoration:none}
+  .index a::after,header nav > a::after {
+    content:'';position:absolute;inset:auto 0 5px;height:2px;border-radius:100%;
+    background:var(--green);scale:0 1;transform-origin:left;transition:scale .28s var(--ease-out)
+  }
+  .index a[aria-current]::after,.index a:hover::after,header nav > a:hover::after {scale:1}
+  summary:after {transition:rotate .28s var(--ease-out)}
+  details[open] summary:after {rotate:180deg}
+  details[open] p {animation:answer-in .28s var(--ease-out)}
+  @keyframes answer-in {from {opacity:0;translate:0 -6px}}
+  @supports (interpolate-size:allow-keywords) {
+    details::details-content {
+      interpolate-size:allow-keywords;block-size:0;overflow:clip;
+      transition:block-size .28s var(--ease-out),content-visibility .28s allow-discrete
+    }
+    details[open]::details-content {block-size:auto}
+  }
+}
+
+@media (prefers-reduced-motion:no-preference) and (hover:hover) {
+  .button:hover svg {translate:2px -2px}
+  .button.chat:hover svg,.rail a:hover svg {translate:0 -2px;rotate:-9deg;scale:1.12}
+  .catalogue .service-link .art {transition:scale .3s,rotate .35s,border-radius .38s var(--ease-out)}
+  .catalogue .service-link:hover .art {scale:1.065;rotate:-3deg;border-radius:12%}
+  .catalogue .service-link:nth-child(even):hover .art {rotate:3deg}
+  .service-link:hover svg {transform:translate(4px,-4px)}
+}
+@media (prefers-reduced-motion:no-preference) and (max-width:760px) {
+  #services article .story-frame {translate:0 calc(var(--travel,0) * -13px)}
+  #services article .copy,.lead > :first-child {translate:none}
+  .wallet-art .balance,.review-art .slip {translate:0 calc(var(--travel,0) * -20px)}
+  .hero .line {scale:1}
+}
