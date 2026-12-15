@@ -32,3 +32,9 @@ The generated `dist/` directory expects hosting at the domain root with director
 - `scripts/` contains the browser checks and font utilities.
 
 The optional art and cast regeneration commands depend on a separate private design kit. All assets needed to build and test the website are included here.
+
+## Cloudflare Workers
+
+Run `npm run build` from the repository root, then `npx wrangler deploy`. The `billy` Worker serves the generated `dist/` directory as static assets. No Worker script is needed.
+
+To verify the deployment configuration locally without uploading files, run `npx wrangler deploy --dry-run` after the build.

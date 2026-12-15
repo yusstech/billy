@@ -15,3 +15,7 @@ test-results/
 /scripts/art.mjs
 /scripts/characters.mjs
 /scripts/layers.mjs
+
+# Wrangler local state
+.wrangler/
+.dev.vars*

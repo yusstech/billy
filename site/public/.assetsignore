@@ -1,0 +1,6 @@
+# Exclude local-only design reviews and macOS metadata from Wrangler uploads.
+/kit/
+/review.html
+/assets/review-*.js
+**/._*
+**/.DS_Store
